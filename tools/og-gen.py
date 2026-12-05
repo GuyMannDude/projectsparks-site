@@ -198,6 +198,9 @@ SITE = {
                         tagline="The MCP tool chassis from Project Sparks continues privately."),
     "sparks-brain": dict(title="Sparks Brain", kicker="Now mnemo-plan",
                          tagline="Renamed and folded into Mnemo Cortex."),
+    "prove-us-wrong": dict(title="Prove us wrong.", kicker="Mnemo Cortex is the best memory system for SI.",
+                           tagline="We publish every result. Including the ones we lose.",
+                           badge="FREE · OPEN SOURCE"),
 }
 
 GITHUB = {
