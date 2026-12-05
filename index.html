@@ -63,9 +63,8 @@
   td.mn-feature { font-weight: 700; color: var(--ink-soft); }
   td.mn-win { color: var(--ink); font-weight: 600; }
 
-  /* Dare band: one line + one button, straight under the hero. */
-  section.dare-band { padding: 34px 0; text-align: center; }
-  .dare-band .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px 28px; }
+  /* Dare band: one line + one button, inside the hero under the subtitle. */
+  .dare-band { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px 28px; margin: 30px 0; text-align: center; }
   .dare-band p { margin: 0; font-family: var(--label); font-weight: 700; font-size: clamp(19px, 2.4vw, 24px); line-height: 1.35; color: var(--ink); }
 </style>
 </head>
@@ -98,6 +97,11 @@
     <div class="section-label centered">Cognitive Coprocessor with Active Memory</div>
     <h1 class="chrome-text" style="text-align: center;">Mnemo Cortex</h1>
     <p class="subtitle" style="text-align: center;">It's not just memory — it's cognitive coprocessing.</p>
+
+    <div class="dare-band">
+      <p>Mnemo Cortex is the best memory system for SI.</p>
+      <a href="/prove-us-wrong" class="btn btn-primary">Prove us wrong</a>
+    </div>
 
     <div class="callout" style="max-width: 780px; margin: 38px auto 0;">
       <div class="big">The big AI-memory systems run on millions in venture capital. Mnemo Cortex goes toe-to-toe with them &mdash; built by one 73-year-old maker on Social Security and a $20-a-month Claude subscription.</div>
@@ -270,14 +274,6 @@
         <a href="/omnemo-os">Get Omnemo OS &rarr;</a>
       </p>
     </div>
-  </div>
-</section>
-
-<!-- Dare band -->
-<section class="dare-band">
-  <div class="container">
-    <p>Mnemo Cortex is the best memory system for SI.</p>
-    <a href="/prove-us-wrong" class="btn btn-primary">Prove us wrong</a>
   </div>
 </section>
 
