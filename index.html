@@ -62,6 +62,11 @@
 
   td.mn-feature { font-weight: 700; color: var(--ink-soft); }
   td.mn-win { color: var(--ink); font-weight: 600; }
+
+  /* Dare band: one line + one button, straight under the hero. */
+  section.dare-band { padding: 34px 0; text-align: center; }
+  .dare-band .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px 28px; }
+  .dare-band p { margin: 0; font-family: var(--label); font-weight: 700; font-size: clamp(19px, 2.4vw, 24px); line-height: 1.35; color: var(--ink); }
 </style>
 </head>
 <body>
@@ -265,6 +270,14 @@
         <a href="/omnemo-os">Get Omnemo OS &rarr;</a>
       </p>
     </div>
+  </div>
+</section>
+
+<!-- Dare band -->
+<section class="dare-band">
+  <div class="container">
+    <p>Mnemo Cortex is the best memory system for SI.</p>
+    <a href="/prove-us-wrong" class="btn btn-primary">Prove us wrong</a>
   </div>
 </section>
 

@@ -8,6 +8,7 @@ repo Settings -> General -> Social preview).
 
     python3 tools/og-gen.py            # all cards
     python3 tools/og-gen.py omnemo-os  # one card (site + github if defined)
+    python3 tools/og-gen.py ads        # the promo kit (X + YouTube) under tools/out/ads/
 """
 import os, subprocess, sys, tempfile
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -100,14 +101,20 @@ def pentagon(im, cx, cy, r, alpha=28):
     im.alpha_composite(layer)
 
 
-def card(spec, size):
+def backdrop(size):
     W, H = size
-    k = H / 630.0                      # 1.0 at 1200x630, 2.0 at 2400x1260 (site), ~1.0 at 1280x640 (GitHub)
-    px = lambda n: int(round(n * k))
     im = Image.new("RGBA", size, BG + (255,))
     glow(im, (int(W * 0.12), int(H * 0.1)), int(H * 0.55), AZURE, 34)
     glow(im, (int(W * 0.9), int(H * 0.95)), int(H * 0.5), GOLD, 26)
     pentagon(im, int(W * 0.5), int(H * 0.52), int(H * 0.62))
+    return im
+
+
+def card(spec, size):
+    W, H = size
+    k = H / 630.0                      # 1.0 at 1200x630, 2.0 at 2400x1260 (site), ~1.0 at 1280x640 (GitHub)
+    px = lambda n: int(round(n * k))
+    im = backdrop(size)
     d = ImageDraw.Draw(im)
 
     pad = int(W * 0.065)
@@ -188,6 +195,54 @@ def card(spec, size):
     return im.convert("RGB")
 
 
+def words(spec, T, align, kick_r, url_r):
+    """The stacked claim at title size T, cropped to its ink: kicker, lines (last gold), tagline, url."""
+    stack = [s.upper() for s in spec["stack"]]
+    title_f, kicker_f = display(T), label(int(T * kick_r))
+    tag_f, url_f = body(int(T * 0.36), 450), mono(int(T * url_r), 500)
+    kick_sp = max(1, int(T * 0.036))
+    rows = [(spec["kicker"].upper(), kicker_f, GOLD, kick_sp, kicker_f.size + int(T * 0.3))]
+    rows += [(s, title_f, GOLD if i == len(stack) - 1 else INK, 0, int(T * 1.16)) for i, s in enumerate(stack)]
+    if spec.get("tagline"):
+        rows.append((spec["tagline"], tag_f, INK_SOFT, 0, int(tag_f.size * 1.6)))
+    s, f, fill, sp, h = rows[-1]
+    rows[-1] = (s, f, fill, sp, h + int(T * 0.25))       # breathing room above the address
+    rows.append((spec["url"], url_f, INK_SOFT, 0, int(url_f.size * 1.5)))
+    probe = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
+    block_w = int(max(text_w(probe, s, f, sp) for s, f, _, sp, _ in rows)) + T
+    layer = Image.new("RGBA", (block_w, sum(r[4] for r in rows) + 2 * T), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    y = T // 2
+    for s, f, fill, sp, h in rows:
+        x = T // 2 + ((block_w - T - text_w(d, s, f, sp)) / 2 if align == "center" else 0)
+        if sp:
+            draw_spaced(d, (x, y), s, f, fill, sp)
+        else:
+            d.text((x, y), s, font=f, fill=fill)
+        y += h
+    tick = int(T * 0.9)                                    # the gold tick from the card's rail
+    tx = T // 2 + ((block_w - T - tick) / 2 if align == "center" else 0)
+    y += int(T * 0.12)
+    d.line([(tx, y), (tx + tick, y)], fill=GOLD, width=max(2, int(T * 0.03)))
+    return layer.crop(layer.getbbox())
+
+
+def ad(spec, size, box, align="left", kick_r=0.31, url_r=0.26):
+    """A promo picture: the card's backdrop, the claim as large as fits inside box (x0, y0, x1, y1).
+    Every word stays inside box; anything outside it is background that a platform may crop or cover."""
+    x0, y0, x1, y1 = box
+    T = int(min((x1 - x0) / 8, (y1 - y0) / 3))
+    while True:
+        w = words(spec, T, align, kick_r, url_r)
+        if w.width <= x1 - x0 and w.height <= y1 - y0:
+            break
+        T = int(T * 0.98)
+    im = backdrop(size)
+    x = x0 + ((x1 - x0 - w.width) // 2 if align == "center" else 0)
+    im.alpha_composite(w, (x, y0 + (y1 - y0 - w.height) // 2))
+    return im.convert("RGB")
+
+
 # ---------------------------------------------------------------------------
 SITE = {
     "omnemo-os": dict(title="Omnemo OS", kicker="Omarchy, made easy, made for memory",
@@ -242,8 +297,38 @@ GITHUB = {
                          url="github.com/GuyMannDude/sparc-thesis"),
 }
 
+# Promo kit for the dare: `python3 tools/og-gen.py ads` writes all four to tools/out/ads/.
+# box = where the words may go; the rest is background a platform may crop or cover.
+DARE = dict(SITE["prove-us-wrong"], url="projectsparks.ai/prove-us-wrong")
+ADS = {
+    # X header: the round profile photo covers the lower-left, so the words keep to the right two-thirds.
+    "x-header": dict(size=(1500, 500), box=(540, 60, 1440, 440), kick_r=0.4, url_r=0.4, tagline=False),
+    # X post picture: the share card itself, at X's 16:9.
+    "x-post": dict(size=(1600, 900), card=True),
+    # YouTube banner: Google's text-safe area (1235x338 at 2048x1152) scaled to 2560x1440, centred.
+    "youtube-banner": dict(size=(2560, 1440), box=(508, 508, 2052, 931), align="center", kick_r=0.4, url_r=0.4, tagline=False),
+    # YouTube thumbnail: read at postage-stamp size, so no tagline and everything as big as it goes.
+    "youtube-thumb": dict(size=(3840, 2160), box=(230, 170, 3610, 1990), align="center", kick_r=0.45, url_r=0.5, tagline=False),
+}
+OUT_ADS = os.path.join(ROOT, "tools", "out", "ads")
+
+
+def ads():
+    os.makedirs(OUT_ADS, exist_ok=True)
+    for name, a in ADS.items():
+        spec = dict(DARE) if a.get("tagline", True) else dict(DARE, tagline="")
+        if a.get("card"):
+            im = card(spec, a["size"])
+        else:
+            im = ad(spec, a["size"], a["box"], a.get("align", "left"), a["kick_r"], a["url_r"])
+        out = os.path.join(OUT_ADS, f"{name}.png")
+        im.save(out, optimize=True)
+        print("ad    ", out)
+
 
 def main(only=None):
+    if only == "ads":
+        return ads()
     os.makedirs(OUT_GH, exist_ok=True)
     for name, spec in SITE.items():
         if only and name != only:
