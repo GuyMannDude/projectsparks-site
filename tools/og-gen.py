@@ -134,20 +134,36 @@ def card(spec, size):
     band_top = pad + px(86)
     band_bot = (sy - px(22)) if inset else (H - px(120))
 
-    title_f = display(px(spec.get("title_size", 74)))
-    while text_w(d, spec["title"], title_f) > W - 2 * pad and title_f.size > px(40):
-        title_f = display(title_f.size - px(2))
     kicker_f = label(px(26))
     tag_f = body(px(30), 450)
     tag_lines = wrap(d, spec.get("tagline", ""), tag_f, W - 2 * pad)
+    stack = [s.upper() for s in spec.get("stack", [])]
 
-    block_h = title_f.size + px(24) + px(30) + (px(18) + len(tag_lines) * px(40) if tag_lines else 0)
-    y = band_top + max(0, (band_bot - band_top - block_h) // 2)
+    if stack:
+        # Stacked headline: kicker on top, then equal-size lines, the last one in gold.
+        title_f = display(px(spec.get("title_size", 84)))
+        while max(text_w(d, s, title_f) for s in stack) > W - 2 * pad and title_f.size > px(40):
+            title_f = display(title_f.size - px(2))
+        line_h = int(title_f.size * 1.16)
+        block_h = px(30) + px(20) + len(stack) * line_h + (px(26) + len(tag_lines) * px(40) if tag_lines else 0)
+        y = band_top + max(0, (band_bot - band_top - block_h) // 2)
+        draw_spaced(d, (pad, y), spec["kicker"].upper(), kicker_f, GOLD, px(3))
+        y += px(30) + px(20)
+        for i, s in enumerate(stack):
+            d.text((pad - px(4), y), s, font=title_f, fill=GOLD if i == len(stack) - 1 else INK)
+            y += line_h
+        y += px(26)
+    else:
+        title_f = display(px(spec.get("title_size", 74)))
+        while text_w(d, spec["title"], title_f) > W - 2 * pad and title_f.size > px(40):
+            title_f = display(title_f.size - px(2))
+        block_h = title_f.size + px(24) + px(30) + (px(18) + len(tag_lines) * px(40) if tag_lines else 0)
+        y = band_top + max(0, (band_bot - band_top - block_h) // 2)
 
-    d.text((pad - px(4), y), spec["title"], font=title_f, fill=INK)
-    y += title_f.size + px(24)
-    draw_spaced(d, (pad, y), spec["kicker"].upper(), kicker_f, GOLD, px(3))
-    y += px(30) + px(18)
+        d.text((pad - px(4), y), spec["title"], font=title_f, fill=INK)
+        y += title_f.size + px(24)
+        draw_spaced(d, (pad, y), spec["kicker"].upper(), kicker_f, GOLD, px(3))
+        y += px(30) + px(18)
     for ln in tag_lines:
         d.text((pad, y), ln, font=tag_f, fill=INK_SOFT)
         y += px(40)
@@ -198,7 +214,8 @@ SITE = {
                         tagline="The MCP tool chassis from Project Sparks continues privately."),
     "sparks-brain": dict(title="Sparks Brain", kicker="Now mnemo-plan",
                          tagline="Renamed and folded into Mnemo Cortex."),
-    "prove-us-wrong": dict(title="Prove us wrong.", kicker="Mnemo Cortex is the best memory system for SI.",
+    "prove-us-wrong": dict(title="Prove us wrong.", kicker="Mnemo Cortex is",
+                           stack=["The best memory", "system for SI.", "Prove us wrong."],
                            tagline="We publish every result. Including the ones we lose.",
                            badge="FREE · OPEN SOURCE"),
 }

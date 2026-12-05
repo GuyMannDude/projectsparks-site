@@ -27,24 +27,33 @@
 <link rel="stylesheet" href="/assets/sparks.css">
 <style>
   .dare-hero { text-align: center; padding-top: 96px; }
-  .dare-claim {
+  /* The headline runs wider than the text column: full window, 24px gutters. */
+  .dare-hero h1 {
+    font-size: clamp(22px, 5.9vw, 96px);
+    letter-spacing: 0.2vw;
+    line-height: 1.12;
+    margin: 0 calc(50% - 50vw + 24px) 20px;
+  }
+  .dare-hero h1 > span { display: block; white-space: nowrap; }
+  .dare-hero h1 .dare-lead {
     font-family: var(--label);
-    font-weight: 600;
-    font-size: clamp(22px, 3.2vw, 32px);
-    line-height: 1.3;
-    color: var(--ink);
-    max-width: 760px;
-    margin: 0 auto 18px;
+    font-weight: 700;
+    font-size: clamp(18px, 3.2vw, 44px);
+    letter-spacing: 0.45vw;
+    color: var(--gold-deep);
+    margin-bottom: 0.3em;
+  }
+  .dare-hero h1 .chrome-text { margin-top: 0.1em; }
+  @media (max-width: 600px) {
+    /* Phone: each giant line splits in two, at nearly twice the size. */
+    .dare-hero h1 { font-size: 10.4vw; letter-spacing: 0.3vw; line-height: 1.1; }
+    .dare-hero h1 .dare-line > span { display: block; }
+    .dare-hero h1 .dare-lead { font-size: 5.4vw; }
   }
   .dare-si {
     font-size: 15px;
     color: var(--ink-faint);
-    margin: -6px 0 22px;
-  }
-  .dare-hero h1 {
-    font-size: clamp(44px, 9vw, 96px);
-    letter-spacing: clamp(3px, 0.8vw, 8px);
-    margin: 0 0 26px;
+    margin: 0 0 22px;
   }
   .dare-hero .subtitle { max-width: 700px; margin: 0 auto; }
 
@@ -90,9 +99,13 @@
 
 <section class="dare-hero">
   <div class="container">
-    <p class="dare-claim">Mnemo Cortex is the best memory system for SI.</p>
+    <h1>
+      <span class="dare-lead">Mnemo Cortex is</span>
+      <span class="dare-line"><span>the best</span> <span>memory</span></span>
+      <span class="dare-line"><span>system</span> <span>for SI.</span></span>
+      <span class="dare-line chrome-text"><span>Prove us</span> <span>wrong.</span></span>
+    </h1>
     <p class="dare-si">SI = Super Intelligence. You may know it as AI.</p>
-    <h1 class="chrome-text">Prove us wrong.</h1>
     <p class="subtitle">That is a dare, and we mean it. A small crew of mixed agents lives on Mnemo every day: on a laptop, offline if it has to.</p>
 
     <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 52px; text-align: left;">
