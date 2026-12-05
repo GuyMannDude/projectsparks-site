@@ -36,6 +36,11 @@
     max-width: 760px;
     margin: 0 auto 18px;
   }
+  .dare-si {
+    font-size: 15px;
+    color: var(--ink-faint);
+    margin: -6px 0 22px;
+  }
   .dare-hero h1 {
     font-size: clamp(44px, 9vw, 96px);
     letter-spacing: clamp(3px, 0.8vw, 8px);
@@ -52,15 +57,16 @@
   }
   .dare-card .desc { font-size: 18.5px; color: var(--ink); font-weight: 600; line-height: 1.5; }
 
-  .dare-cta { text-align: center; }
+  .dare-cta { text-align: center; margin-top: 56px; }
   .dare-cta .btn { font-size: 18px; padding: 16px 38px; }
   .dare-foot {
     font-family: var(--label);
     font-weight: 600;
     font-size: clamp(18px, 2.2vw, 22px);
     color: var(--ink);
-    margin: 30px 0 10px;
+    margin: 30px 0 6px;
   }
+  .dare-results { font-size: 15px; color: var(--ink-faint); margin: 0 0 14px; }
   .dare-more { font-size: 15px; }
   .dare-more a { color: var(--gold-deep); font-weight: 600; text-decoration: none; }
 </style>
@@ -85,6 +91,7 @@
 <section class="dare-hero">
   <div class="container">
     <p class="dare-claim">Mnemo Cortex is the best memory system for SI.</p>
+    <p class="dare-si">SI = Super Intelligence. You may know it as AI.</p>
     <h1 class="chrome-text">Prove us wrong.</h1>
     <p class="subtitle">That is a dare, and we mean it. A small crew of mixed agents lives on Mnemo every day: on a laptop, offline if it has to.</p>
 
@@ -103,28 +110,12 @@
       </div>
     </div>
 
-    <div class="stats-bar" style="max-width: 760px; margin-left: auto; margin-right: auto;">
-      <div class="stat">
-        <div class="num">$0</div>
-        <div class="label">The cost of remembering</div>
-      </div>
-      <div class="stat">
-        <div class="num">~107,000</div>
-        <div class="label">Files our own deployment covers</div>
-      </div>
-      <div class="stat">
-        <div class="num">~80%</div>
-        <div class="label">Compression, full fidelity preserved</div>
-      </div>
+    <div class="dare-cta">
+      <a href="https://github.com/GuyMannDude/mnemo-cortex/issues/new?title=Challenge%3A+" target="_blank" rel="noopener" class="btn btn-primary">Prove us wrong</a>
+      <p class="dare-foot">We publish every result. Including the ones we lose.</p>
+      <p class="dare-results">Results get posted on this page.</p>
+      <p class="dare-more"><a href="/">What is Mnemo Cortex? &rarr;</a></p>
     </div>
-  </div>
-</section>
-
-<section class="dare-cta">
-  <div class="container">
-    <a href="https://github.com/GuyMannDude/mnemo-cortex/issues/new?title=Challenge%3A+" target="_blank" rel="noopener" class="btn btn-primary">Prove us wrong</a>
-    <p class="dare-foot">We publish every result. Including the ones we lose.</p>
-    <p class="dare-more"><a href="/">What is Mnemo Cortex? &rarr;</a></p>
   </div>
 </section>
 
