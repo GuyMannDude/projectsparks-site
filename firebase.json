@@ -19,6 +19,16 @@
         "source": "/sparks-bus",
         "destination": "/disco-bus",
         "type": 301
+      },
+      {
+        "source": "/stack{,/**}",
+        "destination": "/products",
+        "type": 301
+      },
+      {
+        "source": "/frankenclaw{,/**}",
+        "destination": "/products",
+        "type": 301
       }
     ],
     "headers": [

@@ -22,12 +22,12 @@
   resize();
   window.addEventListener('resize', resize);
 
-  // palette tuned for the light porcelain background
+  // palette tuned for the dark vault background
   var COLORS = [
     [11, 107, 221],   // azure
     [11, 107, 221],
     [0, 144, 178],    // cyan
-    [143, 162, 184],  // chrome gray
+    [210, 222, 230],  // steel
     [201, 140, 0],    // gold
     [201, 140, 0]
   ];
@@ -146,7 +146,7 @@
   card.innerHTML =
     '<h3>The tip jar IS the funding round</h3>' +
     '<p>The big memory systems raised millions. Mnemo Cortex runs on donations to one ' +
-    '73-year-old maker and his agents — no sponsors, no VC, no paywall. Every dollar ' +
+    'maker and his agents — no sponsors, no VC, no paywall. Every dollar ' +
     'goes straight to keeping AI memory free and open source.</p>' +
     '<a class="sparks-donate-btn sparks-donate-btn--primary" href="' + PAYPAL + '" target="_blank" rel="noopener">💛 Toss a few bucks in — PayPal</a>' +
     '<a class="sparks-donate-btn" href="https://ko-fi.com/guysparks" target="_blank" rel="noopener">☕ Buy the maker a coffee — Ko-fi</a>' +

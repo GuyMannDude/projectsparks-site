@@ -251,7 +251,7 @@ SITE = {
     "omnemo": dict(title="Omnemo", kicker="Memory for Omarchy",
                    tagline="One shared memory for every AI agent on the box. Save in one, recall in any.",
                    badge="FREE · OPEN SOURCE", title_size=92),
-    "products": dict(title="Three free tools", kicker="From a retired electronics guy and his AI crew",
+    "products": dict(title="Three free tools", kicker="From a guy who's old and in the way, and his AI crew",
                      tagline="Mnemo Cortex, Omnemo and Omnemo OS. Open source, free to run, funded by donations."),
     "about": dict(title="About", kicker="Project Sparks",
                   tagline="One maker and his AI agents, building open-source memory and tools from Half Moon Bay, California."),
