@@ -130,7 +130,7 @@
     </div>
 
     <div class="content">
-      <p>Only an older 4.5 test version needs <code>--allow-rc</code> added to the last line. The memory part downloads a few hundred MB, so it needs the internet and a couple of minutes. Offline? The desktop still installs, and <code>bin/omnemo-os repair</code> adds the memory later.</p>
+      <p>Only an older 4.5 test version needs <code>--allow-rc</code> added to the last line. It downloads a bit under 200 MB in all, so it needs the internet. A fast line takes about a minute; a slow line or a small computer can take over ten. Offline? The desktop still installs, and <code>bin/omnemo-os repair</code> adds the memory later.</p>
       <p>When it finishes, start a <strong>new</strong> session of your AI helper (Claude, Codex, &hellip;) and it shares one memory with the others.</p>
     </div>
 
@@ -147,10 +147,10 @@
 <section>
   <div class="container">
     <div class="section-label">Your Memories Are Yours</div>
-    <h2>Uninstall never touches them.</h2>
+    <h2>They stay unless you say delete.</h2>
     <div class="content">
-      <p>Uninstall removes the memory program it installed but never your memories. They stay in <code>~/.local/share/omnemo</code>, and uninstall tells you where. Install again later and they are picked up where you left off.</p>
-      <p>To delete them yourself, copy that folder somewhere safe, then delete it. Install asks &ldquo;Keep them?&rdquo; when it finds memories from before, uninstall asks &ldquo;Keep your memories?&rdquo;, and pressing Enter always keeps them.</p>
+      <p>Uninstall removes the memory program it installed and asks &ldquo;Keep your memories?&rdquo; Press Enter and they stay in <code>~/.local/share/omnemo</code>. Install again later, say yes when it asks &ldquo;Keep them?&rdquo;, and they are picked up where you left off.</p>
+      <p>To delete them, you have to type the word DELETE. A copy is saved first, in your home folder.</p>
     </div>
   </div>
 </section>
