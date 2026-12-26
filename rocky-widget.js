@@ -180,7 +180,7 @@
       <button class="rw-send">Send</button>
     </div>
     <div class="rw-footer">
-      <span class="rw-privacy">Nothing is saved — every chat starts fresh</span>
+      <span class="rw-privacy">Chats are logged without your name — every chat starts fresh</span>
       <button class="rw-wipe" title="Clear this conversation">Clear chat</button>
     </div>
   `;

@@ -73,7 +73,7 @@
     <h1 class="chrome-text">Field Guide</h1>
     <p class="subtitle">What actually works when you wire <span class="gilt">MCP tools into local LLMs.</span></p>
 
-    <p>We run a multi-agent production stack &mdash; <a href="/">Mnemo Cortex</a> for memory, FrankenClaw-style MCP servers for tools, agents on Claude Desktop, Claude Code, OpenClaw, and Ollama hosts. Every line below is something we've actually run on our own machines and verified the result of. No marketing benchmarks. No "works on the author's laptop" tutorials.</p>
+    <p>We run a multi-agent production stack &mdash; <a href="/mnemo-cortex">Mnemo Cortex</a> for memory, FrankenClaw-style MCP servers for tools, agents on Claude Desktop, Claude Code, OpenClaw, and Ollama hosts. Every line below is something we've actually run on our own machines and verified the result of. No marketing benchmarks. No "works on the author's laptop" tutorials.</p>
 
     <p class="sub">Updated 2026-04-27. We add to this when we test something new. If a host or model is missing, we haven't run it yet &mdash; we won't fake the row.</p>
   </div>
@@ -234,7 +234,7 @@ agent-browser install --with-deps</pre>
     <div class="section-label">05 · Memory Architecture</div>
     <h2>Memory that survives the session</h2>
 
-    <p>This is our day job &mdash; <a href="/">Mnemo Cortex</a> is the persistent memory layer behind every Sparks agent. Three properties matter for anyone wiring memory into an MCP setup:</p>
+    <p>This is our day job &mdash; <a href="/mnemo-cortex">Mnemo Cortex</a> is the persistent memory layer behind every Sparks agent. Three properties matter for anyone wiring memory into an MCP setup:</p>
 
     <ul>
       <li><strong>Local-first.</strong> SQLite + local embedding model (Ollama <code>nomic-embed-text</code> by default). $0 to run. Your memory data never leaves your machine unless you tell it to.</li>
@@ -279,7 +279,7 @@ agent-browser install --with-deps</pre>
 
 <!-- Footer CTA -->
 <div class="footer-cta">
-  <a href="/">Mnemo Cortex</a> ·
+  <a href="/mnemo-cortex">Mnemo Cortex</a> ·
   <a href="/frankenclaw">FrankenClaw</a> ·
   <a href="https://github.com/GuyMannDude/mnemo-cortex" target="_blank">GitHub</a> ·
   <a href="/">Project Sparks home</a>

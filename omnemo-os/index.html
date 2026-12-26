@@ -64,7 +64,7 @@
 <!-- Hero -->
 <section>
   <div class="container" style="text-align: center;">
-    <div class="section-label centered">Free &middot; v0.9 Public Preview &middot; From Project Sparks</div>
+    <div class="section-label centered">Free &middot; v0.9.4 Public Preview &middot; From Project Sparks</div>
     <h1 class="chrome-text">Omnemo OS</h1>
     <p class="subtitle">Omarchy, made easy, <span class="gilt">made for memory.</span></p>
 
@@ -114,23 +114,23 @@
     <div class="section-label">Install</div>
     <h2>Three steps. Password only for the snapshot.</h2>
     <div class="content">
-      <p>This preview needs Omarchy's <strong>4.5 test version</strong> (the release candidate). It never asks for your password, except Omarchy's own snapshot step.</p>
+      <p>This preview needs <strong>Omarchy 4.5 or newer</strong>. It never asks for your password, except Omarchy's own snapshot step.</p>
     </div>
 
     <ol class="steps" style="max-width: 720px; margin: 28px 0 0;">
       <li><strong>Take a snapshot so you can undo.</strong> Open a Terminal (Super + Enter) and type <code>omarchy snapshot create</code>. It asks for your password.</li>
-      <li><strong>Switch to the test version.</strong> Omarchy menu &rarr; Update &rarr; Channel &rarr; RC, then Update &rarr; Omarchy.</li>
+      <li><strong>Check your version.</strong> Type <code>pacman -Q omarchy</code>. If it says less than 4.5, go to Omarchy menu &rarr; Update &rarr; Omarchy first.</li>
       <li><strong>Paste the three lines below into the Terminal.</strong></li>
     </ol>
 
     <div class="arch">
       <pre><span class="dim">$</span> git clone https://github.com/GuyMannDude/omnemo-os
 <span class="dim">$</span> cd omnemo-os
-<span class="dim">$</span> bin/omnemo-os install --allow-rc</pre>
+<span class="dim">$</span> bin/omnemo-os install</pre>
     </div>
 
     <div class="content">
-      <p><code>--allow-rc</code> is only needed while 4.5 is a test version. The memory part downloads a few hundred MB, so it needs the internet and a couple of minutes. Offline? The desktop still installs, and <code>bin/omnemo-os repair</code> adds the memory later.</p>
+      <p>Only an older 4.5 test version needs <code>--allow-rc</code> added to the last line. The memory part downloads a few hundred MB, so it needs the internet and a couple of minutes. Offline? The desktop still installs, and <code>bin/omnemo-os repair</code> adds the memory later.</p>
       <p>When it finishes, start a <strong>new</strong> session of your AI helper (Claude, Codex, &hellip;) and it shares one memory with the others.</p>
     </div>
 
@@ -150,7 +150,7 @@
     <h2>Uninstall never touches them.</h2>
     <div class="content">
       <p>Uninstall removes the memory program it installed but never your memories. They stay in <code>~/.local/share/omnemo</code>, and uninstall tells you where. Install again later and they are picked up where you left off.</p>
-      <p>To delete them yourself, copy that folder somewhere safe, then delete it. A keep-or-start-fresh question is coming in 0.9.2.</p>
+      <p>To delete them yourself, copy that folder somewhere safe, then delete it. Install asks &ldquo;Keep them?&rdquo; when it finds memories from before, uninstall asks &ldquo;Keep your memories?&rdquo;, and pressing Enter always keeps them.</p>
     </div>
   </div>
 </section>
@@ -202,7 +202,7 @@
     </div>
 
     <p class="fine-print" style="max-width: 680px; margin: 36px auto 0;">
-      <strong>Status: v0.9 Public Preview.</strong> It works on today's Omarchy 4.5 test version and will be called 1.0 once Omarchy 4.5 stable is out and the edition has survived a reboot and an <code>omarchy-update</code> on a stock machine. Expect rough edges.<br><br>
+      <strong>Status: v0.9.4 Public Preview.</strong> It needs Omarchy 4.5 or newer, was tested on fresh installs of Omarchy 4.6.1, 4.6.0 and 4.5.0, and will be called 1.0 once it has come through a full Omarchy version update on a stock computer with the edition on. Expect rough edges.<br><br>
       Omnemo OS is built on <a href="https://github.com/omacom/omarchy" target="_blank">Omarchy</a> (MIT license). &ldquo;Omarchy&rdquo; is a pending trademark of its owners. This project is not affiliated with or endorsed by them.
     </p>
 
